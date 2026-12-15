@@ -25,6 +25,7 @@ AI와 작업하다 보면 코드의 정답 여부 밖에서도 문제가 생깁�
 - [korean-writing](modules/korean-writing/RULES.md): 설명을 쉽게 쓰는 법과 실제 문장 교정 사례
 - [gates](modules/gates/RULES.md): DB·PR·브라우저·편집 전 확인
 - [backend](modules/backend/RULES.md): 반복 조회 방지와 SQL 실행 승인
+- [reminders](modules/reminders/README.md): 외부 스킬을 정해진 순간에 켜도록 지시를 넣는 선택형 훅
 - [review-judgment](skills/review-judgment/SKILL.md): 현재 변경을 읽고 근거 있는 지적만 남기는 선택형 스킬
 
 각 묶음의 `RULES.md`는 짧은 규칙 목록이고, `details/`는 규칙이 생긴 상황과 적용 이유입니다. [CLAUDE.md](CLAUDE.md)가 네 묶음을 불러옵니다. 외부 스킬은 [출처 링크](external-skills.md)만 둡니다.
@@ -43,14 +44,14 @@ bash tests/test-public-scan.sh
 ```
 
 1. `~/.claude/CLAUDE.md`에 `@~/claude-harness/CLAUDE.md` 한 줄을 추가합니다. 경로가 다르면 바꿉니다.
-2. 훅도 쓰려면 [설치 안내](docs/setup.md)를 따라 기존 `~/.claude/settings.json`에 필요한 항목만 합칩니다.
+2. 훅도 쓰려면 [설치 안내](docs/setup.md)를 따라 기존 `~/.claude/settings.json`에 필요한 항목만 합칩니다. 알림 훅은 해당 외부 스킬을 설치했을 때만 연결합니다.
 3. 회사별 DB 주소와 공개 금지어는 저장소 밖 `~/.config/claude-harness/`에 둡니다.
 
 규칙 문서만 먼저 쓰고 훅과 코드리뷰 스킬은 나중에 선택해도 됩니다. 이 저장소는 OMC 플러그인이나 외부 스킬을 자동 설치하지 않습니다.
 
 ## 무엇을 검증했나
 
-공개판을 준비하면서 가짜 도구 입력으로 **훅 테스트 32개, 공개 검사 테스트 8개**를 통과시켰습니다. 실제 DB 변경, PR 머지, 브라우저 종료는 실행하지 않습니다.
+가짜 도구 입력으로 **훅 테스트 42개(차단 훅 32개, 알림 훅 10개), 공개 검사 테스트 8개**를 통과시켰습니다. 실제 DB 변경, PR 머지, 브라우저 종료는 실행하지 않습니다.
 
 - 차단할 입력과 통과할 입력, 승인 표식의 대상·만료·한 번 사용 후 삭제
 - 잘못된 JSON과 jq 누락, 승인 이후에도 남은 게이트를 검사하는지

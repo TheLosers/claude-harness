@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$HOME/claude-harness/modules/reminders/hooks/task-observer-session-start.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/claude-harness/modules/reminders/hooks/humanize-korean-reminder.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

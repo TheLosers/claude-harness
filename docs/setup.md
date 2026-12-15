@@ -29,6 +29,14 @@ ln -s "$HOME/claude-harness/skills/review-judgment" "$HOME/.claude/skills/review
 
 훅은 `Bash`, `Edit`, `Write` 입력만 대상으로 한다. 공개판 테스트는 입력을 직접 넣어 스크립트를 검사한 것이므로, Claude Code 버전별 통합 동작까지 검증했다는 뜻은 아니다. [공식 훅 설정과 차단 방식](https://code.claude.com/docs/en/hooks#pretooluse-decision-control)
 
+## 알림 훅 — 선택 사항
+
+[reminders](../modules/reminders/README.md)의 두 훅은 외부 스킬 task-observer 와 humanize-korean 을 정해진 순간에 켜도록 지시를 넣는다. 아무것도 막지 않는다. 두 스킬을 설치했을 때만 연결한다.
+
+1. `python3 --version` 으로 Python 3 이 있는지 확인한다.
+2. [settings.example.json](../modules/reminders/settings.example.json)의 `hooks.SessionStart` 와 `hooks.PostToolUse` 항목을 기존 `~/.claude/settings.json`에 합친다. 한 스킬만 쓰면 그 항목만 합친다.
+3. 관찰 기록 위치가 기본값(`~/.claude/skill-observations`)과 다르면 `TASK_OBSERVER_DIR` 환경 변수로 알려 준다. humanize 알림의 상태 파일 위치는 `HUMANIZE_REMINDER_STATE` 로 바꾼다.
+
 ## 환경별 설정
 
 [gates.conf.example](../modules/gates/gates.conf.example)을 참고해 `~/.config/claude-harness/gates.conf`를 만든다. 기존 파일이 있으면 내용을 먼저 확인하고 필요한 항목만 바꾼다.

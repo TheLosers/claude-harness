@@ -8,9 +8,10 @@ bash tests/test-public-scan.sh
 bash -n modules/gates/hooks/bash-guard.sh
 bash -n modules/gates/hooks/edit-guard.sh
 bash -n scripts/check-public.sh
+sh -n modules/reminders/hooks/task-observer-session-start.sh
 ```
 
-공개 준비 시 macOS의 Bash 3.2와 jq, Python 3에서 훅 테스트 32개와 검사기 테스트 8개를 통과했다. 테스트는 임시 설정·표식·로그를 사용한다. 입력 JSON 안의 DB·GitHub·프로세스 종료 명령은 문자열로 검사할 뿐 실행하지 않는다. 검사기 테스트용 임시 Git 저장소도 종료 시 정리한다.
+macOS의 Bash 3.2와 jq, Python 3에서 훅 테스트 42개(차단 훅 32개, 알림 훅 10개)와 검사기 테스트 8개를 통과했다. 테스트는 임시 설정·표식·로그를 사용한다. 입력 JSON 안의 DB·GitHub·프로세스 종료 명령은 문자열로 검사할 뿐 실행하지 않는다. 검사기 테스트용 임시 Git 저장소도 종료 시 정리한다.
 
 ShellCheck는 검증 환경에 설치되지 않아 실행하지 않았다. Linux와 Claude Code 안에서의 통합 시험은 아직 수행하지 않았다. 테스트 수는 성능이나 사고 감소율을 뜻하지 않는다.
 
